@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="https://openlayers.org/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My OpenLayer portal</title>
+  </head>
+  <body>
+
+    <div class="grid-container">
+
+      <div class="header">
+        <img src="Screenshot 2026-12-02 204618.png" alt="" style="width: 60px;height: 60px;vertical-align: middle;">
+        <span style="vertical-align: middle;">Курсов проект на Калина Николова, ф.н. 9GG0800049, област Бургас</span>
+      </div>
+
+<div class="left">
+
+  <div class="sidebar">
+    <h3 class="title">Базови карти</h3>
+    <input type="radio" id="osm" name="baselayerbutton" value="OSM" checked>
+    <label for="osm">Open Street Map</label>
+    <br>
+    <input type="radio" id="googlesat" name="baselayerbutton" value="GoogleSat">
+    <label for="googlesat">Google Satellite</label>
+  </div>
+  
+
+  <div class="toc">
+     <h3 class="title">Слоеве в област Бургас</h3>
+
+    <!-- Почви -->
+      <div class="layer-item">
+        <div class="layer-header">
+          <input type="checkbox" id="BurgasSoils" name="BurgasSoils" value="BurgasSoils" checked>
+          <button type="button" class="layer-toggle" aria-expanded="false">Почви</button>
+          <button type="button" class="downloadbtn" id="downsoils">Изтегли</button>
+        
+        </div>
+
+        <div class="opacity-row" hidden>
+          <input type="range" class="opacity-slider" data-layer="BurgasSoils" min="0" max="1" step="0.05" value="1">
+        </div>
+      </div>
+
+      <!-- Граница на областта -->
+      <div class="layer-item">
+        <div class="layer-header">
+          <input type="checkbox" id="BurgasDistrict" name="BurgasDistrict" value="BurgasDistrict" checked>
+          <button type="button" class="layer-toggle" aria-expanded="false">Граница на областта</button>
+          <button type="button" class="downloadbtn" id="downdistrict">Изтегли</button>
+          <br>
+        </div>
+
+        <div class="opacity-row" hidden>
+          <input type="range" class="opacity-slider" data-layer="BurgasDistrict" min="0" max="1" step="0.05" value="1">
+        </div>
+      </div>
+
+      <!-- Общини -->
+      <div class="layer-item">
+        <div class="layer-header">
+          <input type="checkbox" id="BurgasMun" name="BurgasMun" value="BurgasMun" checked>
+          <button type="button" class="layer-toggle" aria-expanded="false">Общини</button>
+          <button type="button" class="downloadbtn" id="downmun">Изтегли</button>
+          <br>
+        </div>
+
+        <div class="opacity-row" hidden>
+          <input type="range" class="opacity-slider" data-layer="BurgasMun" min="0" max="1" step="0.05" value="1">
+        </div>
+      </div>
+
+      <!-- Реки -->
+      <div class="layer-item">
+        <div class="layer-header">
+          <input type="checkbox" id="BurgasRivers" name="BurgasRivers" value="BurgasRivers" checked>
+          <button type="button" class="layer-toggle" aria-expanded="false">Реки</button>
+          <button type="button" class="downloadbtn" id="downrivers">Изтегли</button>
+          <br>
+        </div>
+
+        <div class="opacity-row" hidden>
+          <input type="range" class="opacity-slider" data-layer="BurgasRivers" min="0" max="1" step="0.05" value="1">
+        </div>
+      </div>
+
+      <!-- Областен център -->
+      <div class="layer-item">
+        <div class="layer-header">
+          <input type="checkbox" id="BurgasDistrictCenter" name="BurgasDistrictCenter" value="BurgasDistrictCenter" checked>
+          <button type="button" class="layer-toggle" aria-expanded="false">Областен център</button>
+          <button type="button" class="downloadbtn" id="downdistrictcenter">Изтегли</button>
+          <br>
+        </div>
+
+        <div class="opacity-row" hidden>
+          <input type="range" class="opacity-slider" data-layer="BurgasDistrictCenter" min="0" max="1" step="0.05" value="1">
+        </div>
+      </div>
+
+      <!-- Общински центрове -->
+      <div class="layer-item">
+        <div class="layer-header">
+          <input type="checkbox" id="BurgasMuntCenter" name="BurgasMuntCenter" value="BurgasMuntCenter" checked>
+          <button type="button" class="layer-toggle" aria-expanded="false">Общински центрове</button>
+          <button type="button" class="downloadbtn" id="downmuncenter">Изтегли</button>
+          <br>
+        </div>
+
+        <div class="opacity-row" hidden>
+          <input type="range" class="opacity-slider" data-layer="BurgasMuntCenter" min="0" max="1" step="0.05" value="1">
+        </div>
+      </div>
+
+
+  </div>
+
+  <div id="LayerChoice"></div>
+  <div id="Info"></div>
+
+
+</div>
+
+<div class="right">
+            <div id="map">
+
+</div>
+      
+            <form>
+  <select id="Myprojection">
+    <option value="EPSG:7801" selected>BGS2005 CCS</option>
+    <option value="EPSG:7800">BGS2005 UTM35</option>
+  </select>
+</form>
+      </div>
+
+    </div>
+
+    
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
